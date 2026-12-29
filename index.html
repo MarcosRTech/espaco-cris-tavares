@@ -480,6 +480,32 @@ body.cris-visible .desktop-nav{color:#68253d}
 .opening .cinema-cta{position:static;transform:none}
 .cris-scene-copy{top:auto;bottom:18px}.cris-scene-copy p{display:none}
 }
+
+@media(max-width:700px){.builder-wrap{grid-template-columns:minmax(0,1fr)}.builder-wrap>*,.builder-form,.builder-form select{min-width:0;max-width:100%}}
+@media(max-width:350px){.builder-form .segmented{grid-template-columns:1fr 1fr}.builder-total{flex-wrap:wrap;gap:10px}}
+/* Phones and tablets: Cris is part of the page and scrolls natively. Scroll only flips classes; CSS does the motion. */
+.cris-still,.guide-face{display:none}
+@media (max-width:700px),(hover:none) and (pointer:coarse){
+.cris-traveler{display:none}
+.cris-still{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transform:translate3d(0,26px,0) scale(.9);transform-origin:50% 100%;transition:opacity .35s ease,transform .6s cubic-bezier(.2,.8,.25,1)}
+.cris-scene{opacity:1;will-change:auto}
+.cris-scene-copy{will-change:auto;opacity:0;translate:0 14px;transition:opacity .4s ease .08s,translate .55s cubic-bezier(.2,.8,.25,1) .08s}
+.opening{will-change:opacity;transition:opacity .4s ease,visibility 0s}
+#cinema-particles{transition:opacity .3s}
+.show-cris .opening{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.show-cris #cinema-particles{opacity:0}
+.show-cris .hero-photo{animation-play-state:paused}
+.show-cris .cris-still{opacity:1;transform:none}
+.show-cris .cris-scene-copy{opacity:1;translate:0 0}
+.guide-avatar{overflow:hidden;border-radius:50%}
+.guide-avatar .guide-face{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;transform:scale(1.96);transform-origin:50% 23%}
+.cris-guide{transform:translate3d(-18px,-70px,0) scale(.5);transform-origin:100% 100%;transition:opacity .2s ease,transform .5s cubic-bezier(.2,.9,.3,1.15),visibility 0s .5s}
+.cris-guide.guide-active{transform:none;transition:opacity .2s ease,transform .5s cubic-bezier(.2,.9,.3,1.15),visibility 0s}
+}
+@media (prefers-reduced-motion:reduce){
+.cris-still,.cris-scene-copy,.show-cris .opening{opacity:1;visibility:visible;translate:none}
+.cris-still{transform:none}.cris-still,.cris-scene-copy,.opening,.cris-guide{transition:none!important}
+}
 </style></head>
 <body>
 <header><div class="head wrap"><a class="brand" href="#" aria-label="Espaço Cris Tavares, início"><img class="brand-logo" alt="Espaço Cris Tavares — Confeitaria" src="assets/logo.webp" width="900" height="300"></a><nav class="desktop-nav" aria-label="Menu principal"><a href="#kits">Kits festa</a><a href="#catalogo" data-category="Bolos">Bolos</a><a href="#catalogo" data-category="Docinhos">Doces</a><a href="#catalogo" data-category="Salgados">Salgados</a></nav><div class="head-actions"><button class="icon-button search-trigger" aria-label="Pesquisar produtos"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button class="bag-button" id="bag"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span>Sacola</span><b id="count">0</b></button></div></div><nav class="mobile-shortcuts" aria-label="Atalhos de compras"><a href="#kits">Kits festa</a><a href="#catalogo" data-category="Bolos">Bolos</a><a href="#catalogo" data-category="Docinhos">Doces</a><a href="#catalogo" data-category="Salgados">Salgados</a></nav></header>
@@ -491,7 +517,7 @@ body.cris-visible .desktop-nav{color:#68253d}
 <div class="opening-content"><span class="opening-brand">ESPAÇO CRIS TAVARES</span><h1>Todo momento<br>merece um <em>bolo.</em></h1><p>Feito com carinho, para celebrar de verdade.</p><a class="cinema-cta" href="#kits">Encontre sua festa <span>↗</span></a></div>
 <div class="scroll-cue"><span class="scroll-mouse"></span><span>Deslize para descobrir</span></div>
 </div>
-<div class="cris-scene" id="cris-scene"><div class="cris-slot" id="cris-slot" aria-hidden="true"></div>
+<div class="cris-scene" id="cris-scene"><div class="cris-slot" id="cris-slot" aria-hidden="true"><img class="cris-still" src="assets/cris.webp" alt="" width="1000" height="1094" decoding="async"></div>
 
 <div class="cris-scene-copy"><span>DA MINHA COZINHA PARA SUA MESA</span><h2>Oi, eu sou a Cris.</h2><p>Vamos fazer do seu momento uma lembrança deliciosa?</p><a href="#kits" class="cinema-cta">Escolher minha festa <span>↗</span></a></div>
 </div>
@@ -512,7 +538,7 @@ body.cris-visible .desktop-nav{color:#68253d}
 <div class="cris-traveler" id="cris-traveler" aria-hidden="true"><img id="cris-traveler-image" src="assets/cris.webp" alt=""></div>
 <aside class="cris-guide" id="cris-guide" inert aria-hidden="true">
 <div class="guide-panel" id="guide-panel" hidden><button class="guide-close" id="guide-close" aria-label="Fechar ajuda">×</button><strong>Oi, eu sou a Cris! ♡</strong><p>O que vamos celebrar hoje?</p><a href="#kits">Escolher um kit <span>→</span></a><a href="#catalogo">Ver bolos e doces <span>→</span></a><a href="#builder">Montar minha festa <span>→</span></a></div>
-<button class="guide-button" id="guide-button" aria-expanded="false" aria-controls="guide-panel" aria-label="Ajuda da Cris"><span class="guide-avatar" aria-hidden="true"></span></button>
+<button class="guide-button" id="guide-button" aria-expanded="false" aria-controls="guide-panel" aria-label="Ajuda da Cris"><span class="guide-avatar" aria-hidden="true"><img class="guide-face" src="assets/cris.webp" alt="" decoding="async"></span></button>
 </aside>
 <button class="quick-checkout" id="quick-checkout" type="button" hidden><span class="quick-bag-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><span><strong>Ver sacola</strong><small id="quick-count"></small></span><b id="quick-total"></b></button>
 <div class="overlay" id="overlay" hidden></div>
@@ -627,51 +653,56 @@ function contain(rect,aspect){
  const w=Math.max(1,Math.min(rect.width,rect.height*aspect)),h=w/aspect;
  return {x:rect.left+(rect.width-w)/2,y:rect.top+(rect.height-h)/2,w,h};
 }
-// On phones the portrait lives strictly between the header and the text, whatever the screen height.
-const SLOT_TOP=72,SLOT_GAP=14,BAR_BOTTOM=118;
-function pose(p,vw,vh,target,mobile,stageTop){
+function pose(p,vw,vh,target,stageTop){
  const reveal=smooth(.07,.32,p),zoom=smooth(.12,.48,p),end={x:target.left,y:target.top,w:target.width,h:target.height};
- if(mobile){
- // Moves with the text until it fades, then shrinks inside the pink area and only then slides to the corner.
- const slotH=Math.max(80,geo.copyTop-SLOT_GAP-SLOT_TOP),h0=Math.min(vw*.97/ratio,slotH)*lerp(.73,1.04,zoom)/1.04,w0=h0*ratio;
- const shrink=smooth(.56,.78,p),slide=smooth(.6,.95,p),free=smooth(.55,.63,p),rest=SLOT_TOP+(slotH-h0)/2+stageTop;
- const y0=lerp(rest,Math.max(rest,BAR_BOTTOM),free);
- return {x:lerp((vw-w0)/2,end.x,shrink),y:lerp(y0,end.y,slide),w:lerp(w0,end.w,shrink),h:lerp(h0,end.h,shrink),opacity:reveal,dock:slide,round:smooth(.5,1,shrink)};
- }
  const dock=smooth(.48,.95,p),fullW=Math.min(vw*.49,vh*.81*ratio),w0=fullW*lerp(.73,1.04,zoom),h0=w0/ratio;
  const x0=vw*.73-w0/2,y0=Math.max(67,(vh-h0)/2)+Math.min(0,stageTop)*.22;
  return {x:lerp(x0,end.x,dock),y:lerp(y0,end.y,dock)-Math.sin(Math.PI*dock)*vh*.045,w:lerp(w0,end.w,dock),h:lerp(h0,end.h,dock),opacity:reveal,dock,round:smooth(.70,1,dock)};
 }
 // Layout is measured only when the size changes; scrolling never forces a new layout.
-let geo;
-function measure(){const mobile=document.documentElement.clientWidth<=700;geo={mobile,vw:document.documentElement.clientWidth,vh:innerHeight,sceneH:scene.offsetHeight,stageH:stage.offsetHeight,copyTop:copy.offsetTop,target:avatar.getBoundingClientRect()}}
-const written=new WeakMap();
+// lite = phones and tablets, where scrolling runs ahead of JavaScript: no per-frame positioning there.
+const liteQuery=matchMedia('(max-width:700px),(hover:none) and (pointer:coarse)'),slot=document.getElementById('cris-slot');
+let geo,written=new WeakMap();
+function measure(){
+ const vw=document.documentElement.clientWidth,lite=liteQuery.matches;
+ if(geo&&geo.lite!==lite){[opening,cris,copy,traveler].forEach(el=>{el.removeAttribute('style');el.inert=false});stage.classList.remove('show-cris');written=new WeakMap()}
+ const stageH=stage.offsetHeight;
+ // On narrow screens the portrait ends right above the text, whatever the screen height.
+ slot.style.bottom=vw<=700?Math.max(0,cris.offsetHeight-copy.offsetTop+14)+'px':'';
+ geo={lite,vw,vh:innerHeight,sceneH:scene.offsetHeight,stageH,target:avatar.getBoundingClientRect()};
+}
 function set(el,prop,value){let c=written.get(el);if(!c)written.set(el,c={});if(c[prop]===value)return;c[prop]=value;if(prop.startsWith('--'))el.style.setProperty(prop,value);else if(prop==='inert')el.inert=value;else el.style[prop]=value}
 function update(){
- scheduled=false;const box=scene.getBoundingClientRect(),stageTop=stage.getBoundingClientRect().top,{vw,vh,mobile,target}=geo;
+ scheduled=false;const box=scene.getBoundingClientRect(),stageTop=stage.getBoundingClientRect().top,{vw,vh,target,lite}=geo;
  const distance=Math.max(1,geo.sceneH-geo.stageH*.23);progress=clamp(-box.top/distance);setVisible(box.bottom>0);
- const blend=smooth(.06,.38,progress),release=mobile?smooth(.46,.57,progress):smooth(.48,.78,progress),inShop=box.bottom<vh*.83;
+ const blend=smooth(.06,.38,progress),release=smooth(.48,.78,progress),inShop=box.bottom<vh*.83;
  const blocked=!drawer.hidden||productDialog.open||kitDialogEl.open;
+ if(lite){
+ const shown=progress>.16;if(shown!==stage.classList.contains('show-cris')){stage.classList.toggle('show-cris',shown);if(!shown)wake()}set(opening,'inert',shown&&!reduce.matches);set(cris,'inert',!shown&&!reduce.matches);
+ setGuide(!blocked&&box.bottom<vh*.35);document.body.classList.toggle('shop-visible',inShop);document.body.classList.toggle('cris-visible',!inShop&&(reduce.matches?cris.getBoundingClientRect().top<40:shown));
+ return;
+ }
  let active=false,state;
  if(!reduce.matches){
  set(opening,'opacity',1-blend);set(opening,'transform','scale('+(1+blend*.04)+')');set(opening,'inert',blend>.62);set(opening,'pointerEvents',blend>.62?'none':'auto');
  const crisOff=blend<=.62||release>.9;set(cris,'opacity',blend);set(cris,'pointerEvents',crisOff?'none':'auto');set(cris,'inert',crisOff);
- set(copy,'opacity',smooth(.15,.34,progress)*(1-release));set(copy,'translate',mobile?'none':'0 '+(-release*24)+'px');
- state=pose(progress,vw,vh,target,mobile,stageTop);active=state.dock>.995;
+ set(copy,'opacity',smooth(.15,.34,progress)*(1-release));set(copy,'translate','0 '+(-release*24)+'px');
+ state=pose(progress,vw,vh,target,stageTop);active=state.dock>.995;
  }else{
  set(opening,'inert',false);set(opening,'pointerEvents','auto');set(opening,'opacity',1);set(opening,'transform','none');set(cris,'inert',false);set(cris,'pointerEvents','auto');set(cris,'opacity',1);set(copy,'opacity',1);set(copy,'translate','none');
  const cb=cris.getBoundingClientRect(),shown=cb.top<vh*.55&&cb.bottom>vh*.52;active=box.bottom<vh*.52;
- state=active?{x:target.left,y:target.top,w:target.width,h:target.height,opacity:1,dock:1,round:1}:{...pose(.47,vw,vh,target,mobile,mobile?cb.top:0),opacity:shown?1:0,dock:0,round:0};
+ state=active?{x:target.left,y:target.top,w:target.width,h:target.height,opacity:1,dock:1,round:1}:{...pose(.47,vw,vh,target,0),opacity:shown?1:0,dock:0,round:0};
  }
  if(blocked){state.opacity=0;active=false}
  set(traveler,'transform','translate3d('+state.x.toFixed(2)+'px,'+state.y.toFixed(2)+'px,0) scale('+(state.w/BASE_W).toFixed(5)+','+(state.h/BASE_H).toFixed(5)+')');
  const round=state.round;set(traveler,'--cris-round',(round*50).toFixed(1)+'%');set(traveler,'--cris-face',lerp(1,1.96,round).toFixed(3));set(traveler,'overflow',round>.02?'hidden':'visible');set(traveler,'opacity',state.opacity);set(traveler,'zIndex',state.dock>.07?'36':'24');
- if(active!==wasActive){wasActive=active;guide.classList.toggle('guide-active',active);guide.inert=!active;guide.setAttribute('aria-hidden',String(!active));if(!active)toggleGuide(false)}
+ setGuide(active);
  document.body.classList.toggle('shop-visible',inShop);document.body.classList.toggle('cris-visible',!inShop&&blend>.5);
 }
+function setGuide(active){if(active===wasActive)return;wasActive=active;guide.classList.toggle('guide-active',active);guide.inert=!active;guide.setAttribute('aria-hidden',String(!active));if(!active)toggleGuide(false)}
 function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
 function remeasure(){measure();queue()}
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',remeasure);addEventListener('load',remeasure);reduce.addEventListener('change',remeasure);
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',remeasure);addEventListener('load',remeasure);reduce.addEventListener('change',remeasure);liteQuery.addEventListener('change',remeasure);
 new MutationObserver(queue).observe(document.getElementById('drawer'),{attributes:true,attributeFilter:['hidden']});
 new MutationObserver(queue).observe(document.getElementById('product-dialog'),{attributes:true,attributeFilter:['open']});new MutationObserver(queue).observe(document.getElementById('kit-dialog'),{attributes:true,attributeFilter:['open']});
 function toggleGuide(open){panel.hidden=!open;guideBtn.setAttribute('aria-expanded',String(open))}
@@ -680,8 +711,8 @@ if('IntersectionObserver' in window&&!reduce.matches){const observer=new Interse
 // Golden dust: a single light canvas that sleeps as soon as the opening leaves the screen.
 const canvas=document.getElementById('cinema-particles'),ctx=canvas.getContext('2d');let width=0,height=0,last=0,frame=0;
 const particles=Array.from({length:35},()=>({x:Math.random(),y:Math.random(),r:.5+Math.random()*2,s:.008+Math.random()*.02,phase:Math.random()*6.28}));
-function resize(){const dpr=Math.min(devicePixelRatio||1,1.5),w=stage.clientWidth,h=opening.clientHeight;if(w===width&&h===height)return;width=w;height=h;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-function draw(t){frame=0;if(!visible||document.hidden||reduce.matches)return;frame=requestAnimationFrame(draw);if(t-last<32)return;last=t;ctx.clearRect(0,0,width,height);for(const p of particles){const x=(p.x+Math.sin(t*.0003+p.phase)*.025)*width,y=((p.y-t*.000001*p.s*1000)%1+1)%1*height;ctx.fillStyle='rgba(255,218,164,'+(.12+.35*(.5+.5*Math.sin(t*.001+p.phase)))+')';ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill()}}
+function resize(){const dpr=liteQuery.matches?1:Math.min(devicePixelRatio||1,1.5),w=stage.clientWidth,h=opening.clientHeight;if(w===width&&h===height)return;width=w;height=h;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+function draw(t){frame=0;if(!visible||document.hidden||reduce.matches||stage.classList.contains('show-cris'))return;frame=requestAnimationFrame(draw);if(t-last<32)return;last=t;ctx.clearRect(0,0,width,height);for(const p of particles){const x=(p.x+Math.sin(t*.0003+p.phase)*.025)*width,y=((p.y-t*.000001*p.s*1000)%1+1)%1*height;ctx.fillStyle='rgba(255,218,164,'+(.12+.35*(.5+.5*Math.sin(t*.001+p.phase)))+')';ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill()}}
 function wake(){if(!frame)frame=requestAnimationFrame(draw)}
 function setVisible(v){if(v===visible)return;visible=v;if(v)wake()}
 resize();addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',wake);reduce.addEventListener('change',wake);wake();
